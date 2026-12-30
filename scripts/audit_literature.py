@@ -70,8 +70,8 @@ def run_live_audit(cache_dir: Path) -> dict[str, Any]:
                 "paper": paper,
                 "claim": claim,
                 "extracted_value": extracted_val,
-                "computed_value": float(f"{computed_val:.12g}"),
-                "relative_discrepancy": float(f"{rel_err:.6e}"),
+                "computed_value": float(f"{computed_val:.16g}"),
+                "relative_discrepancy": float(f"{rel_err:.12e}"),
                 "tolerance_rel": tol_rel,
                 "flagged": flagged,
                 "snippet_found": snippet is not None,
@@ -314,7 +314,7 @@ def main() -> None:
         recomp = abs(float(entry["extracted_value"]) - float(entry["computed_value"])) / max(
             abs(float(entry["computed_value"])), 1e-30
         )
-        assert abs(recomp - float(entry["relative_discrepancy"])) < 1e-5 * max(recomp, 1e-12)
+        assert abs(recomp - float(entry["relative_discrepancy"])) <= 1e-12 + 1e-6 * recomp
         exp_flag = bool(recomp > float(entry["tolerance_rel"]) or not entry["snippet_found"])
         assert bool(entry["flagged"]) == exp_flag
     print(

@@ -7,7 +7,7 @@
     "LICENSE": "d14d595edcff0c844d7d01bb217c704aeb3e1cb2cd979824adf7ef7d5b7eb881",
     "README.md": "5e711c8aad161ad4f88eab505d306b0a1f0628a6868f9e0a7b4e98fd309497c7",
     "cpp/crosscheck.cpp": "f4038598e0353629eb8d73ef0eb527f7fb539e35fca4bdefe99e5ccb62395ec0",
-    "data/audit_report.json": "e6ba0e2aa830ed08f036669f1e6a9a52272599bbcdb38296751b09b7a3686968",
+    "data/audit_report.json": "2ed2d155395b9ece2fb4cbe019b9d27c29423e98fe21f7f38a434e6a5a546d50",
     "data/results_t1.json": "af4d79c88846c87f281b001788d207c19d7981a936f927dfac15c421745f316e",
     "data/results_t2.json": "3551c66754fec718587003a3f3a0a80d1db7e58e5581eb211a56094377c606d0",
     "data/results_t3.json": "5124a307aba082c569b76a26770e42ccb6e9681ee236d6eedaef55e5ff67c4f9",
@@ -16,9 +16,9 @@
     "figures/fig1_product_nogo_and_clock.png": "6e05306439fddbfa9818de8dd5d161445f4e1d763d21762a1c6e11d6d092081b",
     "figures/fig2_tpm_and_mps_lb.png": "3096ffbfb302eefb36e19959444c5e11f2ec6eebec357fa947746ba2200b2c6b",
     "figures/fig3_pccd_bifurcation_and_sw.png": "57b23a71ad0bbcd0a7081d48307e144d0d6dcbae38f2f69e36d234cdc40540ad",
-    "log.md": "ee3a667196f01d484f5f2dab805a1a487d81959d3bdbc3d2062d8a78a60a4d70",
+    "log.md": "2b1964186c44cc996356b0faa03e17c986b66a1761fd7102409670064f90c079",
     "proof.md": "ca09df8fb0e104f03b1fd65a995b662c0c4a2dbf1f409e6e4266e9ac10d25c05",
-    "scripts/audit_literature.py": "a3876b5f8427873b3f3a324730f5117d7974bd1fa9b26d33a7764846de5de16f",
+    "scripts/audit_literature.py": "d3341660f6262a50f1a1b674b5e26e5bd4afb0193284318f12c724403ae30900",
     "scripts/check_hygiene.py": "579de228c4935426bbc3ab11afb137578648f7fc58ece572ea9e3931feb2565a",
     "scripts/check_manifest.py": "731b6e8e1e4069c822c183bfb18c2c638e8a555d090a2ad64738f3f94b5d45f2",
     "scripts/common.py": "ed3b805c069012060df3cfcc98d6839b0865d85713f2631612c28a6d540317d2",
@@ -29,7 +29,7 @@
     "scripts/prove_theorem_4.py": "3fc4b9c84b1804756dc1dbef40cf60249aa4c8b3afe1c87a01629fc6e3b19f93",
     "scripts/prove_theorem_5.py": "33d8ad1fe7dab315b40b59266b9ec5665c96d1ab8ef34830c7e6d4c19298438d",
     "scripts/tamper_tests.py": "bc50e2f3ce8f63a6af0973206ce5359ee4b6948c9c2338cf42ba32f694fb0fd5",
-    "trace/events.jsonl": "8ffa662a2626dc8ba61f4324b38922a5c513d8a1babbc3989708c97b50a87510",
+    "trace/events.jsonl": "d11e14e66a3dbfca38b8fb57cd2e34ae3a711cd9c01ddb09ebcd4527d37d5736",
     "verify.sh": "3eec9857e68db2c998f75ed10717fda1300936a5b9a156931b777a36a1fd7a23"
   }
 }
