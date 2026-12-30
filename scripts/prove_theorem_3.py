@@ -322,7 +322,7 @@ def penalized_t3_clock_study() -> dict[str, Any]:
             "H_T3(G, T_idle, T_hold, mu) = H_in + H_prop + H_out(mu), with "
             "H_in = |0><0| tensor sum_q |1><1|_q, "
             "H_prop = (1/2) sum_{t=1}^T (|t-1><t-1| + |t><t| - |t><t-1| U_t - |t-1><t| U_t^dag), "
-            "and H_out(mu) = mu * |T><T| tensor I (mu >= 0; or verifier penalty |T><T| tensor P_rej)."
+            "and H_out(mu) = mu * |T><T| tensor I (mu >= 0)."
         ),
         "continuum_p_hold_inf": float(f"{p_inf_cont:.15g}"),
         "continuum_S_idle_inf": float(f"{s_idle_inf_cont:.15g}"),
@@ -389,7 +389,7 @@ def main() -> None:
 
     res = {
         "theorem": "T3",
-        "title": "Unconditional all-ordering MPS/DMRG bond-dimension lower bound with explicit H_T3(G, mu)",
+        "title": "All-ordering MPS representation limit on a non-electronic graph-state clock model (not claimed as overlap-vs-energy progress)",
         "precision_dps": 80,
         "penalized_hamiltonian_study": pen_clk,
         "graph_cut_ranks": cut_report,
@@ -397,13 +397,12 @@ def main() -> None:
         "petersen_mu05_eckart_young": pet_mu05_svd,
         "random_graph_union_bound": ub,
         "honest_caveat": (
-            "With explicit mu > 0, E0(mu) > 0 is strictly nonzero and not fixed at 0; adding a verifier "
-            "output penalty |T><T| tensor P_rej hides E0 from syntactic inspection while preserving the "
-            "exact |u_hold> tensor |G> factorization. However, the pure CZ graph-state instance remains "
-            "solvable by stabilizer (Gottesman-Knill) simulation (and for explicit mu, the 1D clock matrix "
-            "is directly diagonalizable). Theorem 3 isolates an unconditional MPS/DMRG barrier independent "
-            "of orbital ordering and clock placement; eliminating all classical solvers simultaneously requires "
-            "universal T-doped circuits (Theorem 5, citing arXiv:2509.25815v2)."
+            "Explicitly NOT claimed as progress on PC-1729's unknown-energy overlap-versus-energy-estimation "
+            "question: for H_T3(G, T_idle, T_hold, mu), the ground energy E0(T, mu) is that of the (T+1)x(T+1) "
+            "clock chain alone, independent of the graph G, and is obtained by diagonalizing that tridiagonal "
+            "matrix (and the pure CZ graph state is also stabilizer-solvable). Theorem 3 is restated strictly "
+            "as an unconditional all-ordering, all-clock-split MPS representation limit on a non-electronic "
+            "graph-state clock model. The previously mentioned parenthetical decision-circuit penalty is removed."
         ),
         "cpp_reference": {
             "K33_min_rank": by_name["K33_bipartite_null"]["min_balanced_cut_rank_gf2"],

@@ -389,21 +389,22 @@ def main() -> None:
     ed_m3_a4 = nc
     res = {
         "theorem": "T2",
-        "title": "Unconditional TPM convergence-bound breakdown vs. trial state (extending arXiv:2612.31330 to mu>=0)",
+        "title": "Sparse-vector (TPM) representation limit on a non-electronic biased clock model (not claimed as overlap-vs-energy progress)",
         "precision_dps": 80,
         "asymptotic_arb_table": asym,
         "exact_eq42_eq43_scan": scan,
         "penalized_clock_study_mu_ge_0": pen_study,
         "finite_ed_vs_tpm": ed_tpm,
-        "novelty_vs_2612_31330_thm12": (
-            "Theorem 12 of arXiv:2612.31330 already proves both TPM sufficient bounds fail at polynomial "
-            "cutoffs on biased factoring history states assuming factoring is classically hard. Theorem 2 "
-            "does NOT claim to supersede that factoring-conditional result; it adds (i) an unconditional "
-            "Perron-Frobenius + Chebyshev lower bound c_m/c_0 >= cos(5*pi/14) and k = Omega(2^m) holding "
-            "for ALL output penalties mu in [0,1] (nonzero ground energy E0(mu) > 0), ALL alpha >= 1, and "
-            "ALL sparsities s, and (ii) finite-instance ED vs. actual TPM iteration errors showing literal "
-            "stagnation (not only bound failure). For the simple Hadamard circuit with explicit mu, general "
-            "solvers (tridiagonal/stabilizer) remain efficient."
+        "scope_and_novelty": (
+            "Explicitly NOT claimed as progress on PC-1729's unknown-energy overlap-versus-energy-estimation "
+            "question: for H_T2(m, alpha, mu), the ground energy E0(m, alpha, mu) is that of the (2m+1)x(2m+1) "
+            "clock chain alone, independent of the circuit gates, and is obtained by diagonalizing that small "
+            "tridiagonal matrix. Theorem 2 is restated strictly as a sparse-vector (TPM) representation and "
+            "iteration limit on a non-electronic clock model. Theorem 12 of arXiv:2612.31330 already proves both "
+            "TPM sufficient bounds fail at polynomial cutoffs on biased factoring history states assuming "
+            "factoring is classically hard; Theorem 2 adds only the unconditional Perron-Frobenius + Chebyshev "
+            "bound c_m/c_0 >= cos(5*pi/14) and k = Omega(2^m) across all mu in [0,1], alpha >= 1, and sparsities s, "
+            "plus direct finite-instance ED vs. actual TPM iteration stagnation."
         ),
         "cpp_reference": {
             "m4_a4_k16_rho": m4_a4_k16["rho_over_delta_min"],
