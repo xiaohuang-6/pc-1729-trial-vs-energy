@@ -1,0 +1,304 @@
+{
+  "clock_optimality_symbolic": {
+    "AA_QPE_T2_gap": {
+      "S_star": "sqrt(5)/5",
+      "S_star_float": 0.4472135954999579,
+      "a_overlap_exp": "1/2",
+      "bp_gap_exp": "2",
+      "d2log_at_r_star": "32/5",
+      "r_star": "1/4"
+    },
+    "AA_QPE_T3_gap": {
+      "S_star": "sqrt(7)/7",
+      "S_star_float": 0.3779644730092272,
+      "a_overlap_exp": "1/2",
+      "bp_gap_exp": "3",
+      "d2log_at_r_star": "108/7",
+      "r_star": "1/6"
+    },
+    "std_QPE_T2_gap": {
+      "S_star": "sqrt(3)/3",
+      "S_star_float": 0.5773502691896257,
+      "a_overlap_exp": "1",
+      "bp_gap_exp": "2",
+      "d2log_at_r_star": "8/3",
+      "r_star": "1/2"
+    },
+    "std_QPE_T3_gap": {
+      "S_star": "1/2",
+      "S_star_float": 0.5,
+      "a_overlap_exp": "1",
+      "bp_gap_exp": "3",
+      "d2log_at_r_star": "27/4",
+      "r_star": "1/3"
+    }
+  },
+  "clock_spectrum_arb": [
+    {
+      "T": 4,
+      "asymptotic_pi2_over_2T2": "0.3084251375340424568386",
+      "gap_arb_80dps": "0.2928932188134524755992",
+      "max_ed_diff": 4.441e-16,
+      "ratio_exact_over_asym": "0.949641203551783635"
+    },
+    {
+      "T": 8,
+      "asymptotic_pi2_over_2T2": "0.07710628438351061420964",
+      "gap_arb_80dps": "0.07612046748871324387182",
+      "max_ed_diff": 4.441e-16,
+      "ratio_exact_over_asym": "0.987214830766658107"
+    },
+    {
+      "T": 16,
+      "asymptotic_pi2_over_2T2": "0.01927657109587765355241",
+      "gap_arb_80dps": "0.01921471959676955087382",
+      "max_ed_diff": 6.661e-16,
+      "ratio_exact_over_asym": "0.996791364044960787"
+    },
+    {
+      "T": 32,
+      "asymptotic_pi2_over_2T2": "0.004819142773969413388103",
+      "gap_arb_80dps": "0.004815273327803113755163",
+      "max_ed_diff": 6.661e-16,
+      "ratio_exact_over_asym": "0.999197067539231160"
+    },
+    {
+      "T": 64,
+      "asymptotic_pi2_over_2T2": "0.001204785693492353347026",
+      "gap_arb_80dps": "0.001204543794827607285228",
+      "max_ed_diff": 1.11e-15,
+      "ratio_exact_over_asym": "0.999799218511596978"
+    },
+    {
+      "T": 128,
+      "asymptotic_pi2_over_2T2": "0.0003011964233730883367564",
+      "gap_arb_80dps": "0.0003011813037957798842344",
+      "max_ed_diff": 1.11e-15,
+      "ratio_exact_over_asym": "0.999949801604085703"
+    }
+  ],
+  "cpp_reference": {
+    "T32_E0_no": 0.000445586944264651,
+    "T64_E0_no": 0.000111402941373929,
+    "T64_lam1": 0.0012045437948276074,
+    "dimer_U16_E_fh": -0.246211251235322,
+    "dimer_U16_dist": 0.122412771532198,
+    "sq4_U16_E_fh": -0.7228643223608,
+    "sq4_U16_E_heis": -0.75,
+    "sq4_U16_dist": 0.205729430381147,
+    "sq4_U64_dist": 0.0539427375640073
+  },
+  "dequantization_boundary": [
+    {
+      "complexity": "BPP (dequantized)",
+      "regime": "Constant overlap S=Omega(1), constant accuracy eps=Theta(1), sample-query access",
+      "source": "Gharibian-Le Gall arXiv:2111.09079; Waite et al. arXiv:2509.25815 Sec. V"
+    },
+    {
+      "complexity": "BQP-complete (hard for ALL classical heuristics unless BPP=BQP)",
+      "regime": "Guided 2-local / 2D Fermi-Hubbard (half filling), S in (1/poly(L), 1-1/poly(L)), eps=1/poly(L)",
+      "source": "Waite et al. arXiv:2509.25815v2 Thms. 3, 6, 7"
+    },
+    {
+      "complexity": "Open (quantum PCP conjecture)",
+      "regime": "Constant intensive accuracy eps_bar=Theta(1) without guiding state (or guidable)",
+      "source": "Weggemans-Folkertsma-Cade arXiv:2302.11578"
+    },
+    {
+      "complexity": "Open (generic chemistry not formally defined)",
+      "regime": "Generic real-world ab initio molecular Coulomb Hamiltonians (unconditional)",
+      "source": "Lee et al. arXiv:2208.02199; Chan arXiv:2407.11235"
+    }
+  ],
+  "no_instance_clock_scaling": [
+    {
+      "E0_no": 0.0283843779618621,
+      "E0_no_times_T2": 0.454150047389793,
+      "T": 4,
+      "kitaev_t3_lb": 0.00330195102195605,
+      "lam1_clock": 0.292893218813452,
+      "rayleigh_ramp_ub": 0.107142857142857
+    },
+    {
+      "E0_no": 0.00712145202997294,
+      "E0_no_times_T2": 0.455772929918268,
+      "T": 8,
+      "kitaev_t3_lb": 0.000412743877744506,
+      "lam1_clock": 0.0761204674887132,
+      "rayleigh_ramp_ub": 0.025
+    },
+    {
+      "E0_no": 0.00178195068160905,
+      "E0_no_times_T2": 0.456179374491916,
+      "T": 16,
+      "kitaev_t3_lb": 5.15929847180633e-05,
+      "lam1_clock": 0.0192147195967696,
+      "rayleigh_ramp_ub": 0.00604838709677421
+    },
+    {
+      "E0_no": 0.000445586944264651,
+      "E0_no_times_T2": 0.456281030927003,
+      "T": 32,
+      "kitaev_t3_lb": 6.44912308975791e-06,
+      "lam1_clock": 0.00481527332780311,
+      "rayleigh_ramp_ub": 0.00148809523809524
+    },
+    {
+      "E0_no": 0.000111402941373929,
+      "E0_no_times_T2": 0.456306447867615,
+      "T": 64,
+      "kitaev_t3_lb": 8.06140386219739e-07,
+      "lam1_clock": 0.00120454379482761,
+      "rayleigh_ramp_ub": 0.000369094488188976
+    },
+    {
+      "E0_no": 2.78511231857617e-05,
+      "E0_no_times_T2": 0.45631280227552,
+      "T": 128,
+      "kitaev_t3_lb": 1.00767548277467e-07,
+      "lam1_clock": 0.00030118130379578,
+      "rayleigh_ramp_ub": 9.19117647058813e-05
+    }
+  ],
+  "precision_dps": 80,
+  "schrieffer_wolff": {
+    "dimer_2site": {
+      "dim_heisenberg": 2,
+      "dim_hubbard": 4,
+      "energy_res_log_slope": -2.986153,
+      "rows": [
+        {
+          "E0_heisenberg_2nd": -1.0,
+          "E0_hubbard": -0.82842712474619,
+          "U_over_t": 4.0,
+          "dist_times_U": 1.56072257612903,
+          "e_res_times_U3": 10.9806640162438,
+          "energy_residual": 0.17157287525381,
+          "overlap": 0.923879532511286,
+          "state_dist_norm": 0.390180644032258
+        },
+        {
+          "E0_heisenberg_2nd": -0.5,
+          "E0_hubbard": -0.47213595499958,
+          "U_over_t": 8.0,
+          "dist_times_U": 1.85044031196106,
+          "e_res_times_U3": 14.266391040215,
+          "energy_residual": 0.02786404500042,
+          "overlap": 0.97324898946773,
+          "state_dist_norm": 0.231305038995133
+        },
+        {
+          "E0_heisenberg_2nd": -0.25,
+          "E0_hubbard": -0.246211251235322,
+          "U_over_t": 16.0,
+          "dist_times_U": 1.95860434451517,
+          "e_res_times_U3": 15.5187149401227,
+          "energy_residual": 0.00378874876467838,
+          "overlap": 0.992507556682903,
+          "state_dist_norm": 0.122412771532198
+        },
+        {
+          "E0_heisenberg_2nd": -0.125,
+          "E0_hubbard": -0.12451549659711,
+          "U_over_t": 32.0,
+          "dist_times_U": 1.9893594205512,
+          "e_res_times_U3": 15.8762075059158,
+          "energy_residual": 0.000484503402890496,
+          "overlap": 0.99806760209759,
+          "state_dist_norm": 0.0621674818922251
+        },
+        {
+          "E0_heisenberg_2nd": -0.0625,
+          "E0_hubbard": -0.0624390837627983,
+          "U_over_t": 64.0,
+          "dist_times_U": 1.99732085738692,
+          "e_res_times_U3": 15.9688260849962,
+          "energy_residual": 6.09162372016761e-05,
+          "overlap": 0.999513026048907,
+          "state_dist_norm": 0.0312081383966706
+        },
+        {
+          "E0_heisenberg_2nd": -0.03125,
+          "E0_hubbard": -0.0312423743284868,
+          "U_over_t": 128.0,
+          "dist_times_U": 1.99932901439934,
+          "e_res_times_U3": 15.9921922652211,
+          "energy_residual": 7.62567151318602e-06,
+          "overlap": 0.999878011581182,
+          "state_dist_norm": 0.0156197579249949
+        }
+      ],
+      "state_dist_log_slope": -0.990517
+    },
+    "square_4site": {
+      "dim_heisenberg": 6,
+      "dim_hubbard": 36,
+      "energy_res_log_slope": -2.965226,
+      "rows": [
+        {
+          "E0_heisenberg_2nd": -3.0,
+          "E0_hubbard": -2.10274848346207,
+          "U_over_t": 4.0,
+          "dist_times_U": 2.18824035284635,
+          "e_res_times_U3": 57.4240970584273,
+          "energy_residual": 0.897251516537926,
+          "overlap": 0.850362629942965,
+          "state_dist_norm": 0.547060088211588
+        },
+        {
+          "E0_heisenberg_2nd": -1.5,
+          "E0_hubbard": -1.32023495827193,
+          "U_over_t": 8.0,
+          "dist_times_U": 2.91431094185325,
+          "e_res_times_U3": 92.0397013647714,
+          "energy_residual": 0.179765041728069,
+          "overlap": 0.933646810423394,
+          "state_dist_norm": 0.364288867731656
+        },
+        {
+          "E0_heisenberg_2nd": -0.75,
+          "E0_hubbard": -0.7228643223608,
+          "U_over_t": 16.0,
+          "dist_times_U": 3.29167088609835,
+          "e_res_times_U3": 111.147735610164,
+          "energy_residual": 0.0271356776392001,
+          "overlap": 0.978837700737524,
+          "state_dist_norm": 0.205729430381147
+        },
+        {
+          "E0_heisenberg_2nd": -0.375,
+          "E0_hubbard": -0.371410422320415,
+          "U_over_t": 32.0,
+          "dist_times_U": 3.41789569045572,
+          "e_res_times_U3": 117.623281404634,
+          "energy_residual": 0.00358957767958479,
+          "overlap": 0.994295893090412,
+          "state_dist_norm": 0.106809240326741
+        },
+        {
+          "E0_heisenberg_2nd": -0.1875,
+          "E0_hubbard": -0.187044546107533,
+          "U_over_t": 64.0,
+          "dist_times_U": 3.45233520409647,
+          "e_res_times_U3": 119.394505186952,
+          "energy_residual": 0.000455453892467317,
+          "overlap": 0.99854509053205,
+          "state_dist_norm": 0.0539427375640073
+        },
+        {
+          "E0_heisenberg_2nd": -0.09375,
+          "E0_hubbard": -0.0936928520677828,
+          "U_over_t": 128.0,
+          "dist_times_U": 3.46114620442489,
+          "e_res_times_U3": 119.847900345107,
+          "energy_residual": 5.7147932217172e-05,
+          "overlap": 0.999634413664294,
+          "state_dist_norm": 0.0270402047220695
+        }
+      ],
+      "state_dist_log_slope": -0.976825
+    }
+  },
+  "theorem": "T5",
+  "title": "Guided 2D Fermi-Hubbard complexity, Feynman-Kitaev clock optimality, and Schrieffer-Wolff duality"
+}

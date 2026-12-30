@@ -1,0 +1,273 @@
+{
+  "audit_mode": "live_primary_sources",
+  "checked_by_calculation": [
+    {
+      "claim": "FeMo-co Slater weight S^2 ~ 1e-7 implies QPE repetition factor 1/S^2 = 1e7 (overlap S = sqrt(1e-7) = 3.1623e-4)",
+      "computed_value": 0.000316227766017,
+      "extracted_value": 0.000316,
+      "flagged": false,
+      "id": "AUD-01",
+      "note": "Matches 1/S^2 repetition count 10^7 implied by weight 10^{-7} in Sec. 3.1.1.",
+      "paper": "arXiv:2208.02199",
+      "relative_discrepancy": 0.0007202594,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 0.02
+    },
+    {
+      "claim": "154 qubits in Jordan-Wigner occupation mapping corresponds to 77 spatial orbitals (ratio 2.0)",
+      "computed_value": 2.0,
+      "extracted_value": 2.0,
+      "flagged": false,
+      "id": "AUD-02",
+      "note": "Cross-check against Zhai et al. (2601.04621) 76 spatial orbitals -> 152 qubits (2-qubit difference noted!).",
+      "paper": "arXiv:2208.02199",
+      "relative_discrepancy": 0.0,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 1e-09
+    },
+    {
+      "claim": "2026 FeMo-co model (76 spatial orbitals = 152 spin orbitals) vs 2022 Lee et al. (154 qubits): 1.3% active-space qubit difference",
+      "computed_value": 152.0,
+      "extracted_value": 154.0,
+      "flagged": true,
+      "id": "AUD-03",
+      "note": "Flagged (>1%) because Lee et al. quotes up to 154 qubits (P-cluster/FeMo-co) while Zhai et al. uses 76 spatial orbitals (152 qubits).",
+      "paper": "arXiv:2601.04621",
+      "relative_discrepancy": 0.01315789,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 0.01
+    },
+    {
+      "claim": "Leading orthogonality-catastrophe approximation exp(-N*I/2) vs exact (1-I)^{N/2} at I=0.01, N=100",
+      "computed_value": 0.605006067138,
+      "extracted_value": 0.6065306597126334,
+      "flagged": true,
+      "id": "AUD-04",
+      "note": "Flagged (>0.2%) because O(N*I^2/4) correction shifts exact overlap down by 0.252%.",
+      "paper": "arXiv:2407.11235",
+      "relative_discrepancy": 0.002519962,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 0.002
+    },
+    {
+      "claim": "Eq. (4.1) threshold (Delta/(4W))^2 at Delta=1, W=2 equals 1/64 = 0.015625",
+      "computed_value": 0.015625,
+      "extracted_value": 0.015625,
+      "flagged": false,
+      "id": "AUD-05",
+      "note": "Exact match between squared form in Eq. (4.1) and unsquared threshold Delta/(4W) in Eq. (4.2).",
+      "paper": "arXiv:2612.31330",
+      "relative_discrepancy": 0.0,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 1e-12
+    },
+    {
+      "claim": "Catalogue recency check: arXiv:2612.31330 (18 Dec 2026) appeared after PC-1729 checked date (30 Nov 2026)",
+      "computed_value": 18.0,
+      "extracted_value": 0.0,
+      "flagged": true,
+      "id": "AUD-06",
+      "note": "Flagged: important post-catalogue-check complexity paper comparing SKQD vs TPM published 18 days after PC-1729 check.",
+      "paper": "arXiv:2612.31330",
+      "relative_discrepancy": 1.0,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 0.01
+    },
+    {
+      "claim": "Clock pre-idling r*=1/2 for C ~ S^{-2} Delta^{-1} (Delta ~ T^{-2}) yields optimal overlap S* = 1/sqrt(3)",
+      "computed_value": 0.57735026919,
+      "extracted_value": 0.57735026919,
+      "flagged": false,
+      "id": "AUD-07",
+      "note": "Verified analytically in Theorem 5 (r*=1/2 unique global minimizer).",
+      "paper": "arXiv:2509.25815",
+      "relative_discrepancy": 6.482307e-13,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 1e-09
+    },
+    {
+      "claim": "Eq. (3b)-(3c) pair number commutator [N_i, P_i^dag] = 2 P_i^dag coefficient (2.0)",
+      "computed_value": 2.0,
+      "extracted_value": 2.0,
+      "flagged": false,
+      "id": "AUD-08",
+      "note": "Verified symbolically for pairing Hamiltonian Eq. (1) in Theorem 4.",
+      "paper": "arXiv:1403.6818",
+      "relative_discrepancy": 0.0,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 1e-12
+    },
+    {
+      "claim": "2nd-order Schrieffer-Wolff E_Heis = -4t^2/U vs exact 2-site Hubbard E0 at U/t = 16",
+      "computed_value": -0.246211251235,
+      "extracted_value": -0.25,
+      "flagged": true,
+      "id": "AUD-11",
+      "note": "Flagged (>1%): O(t^4/U^3) fourth-order correction shifts exact E0 by 0.003789 (1.54% rel. diff.), quantified in Theorem 5.",
+      "paper": "arXiv:2509.25815",
+      "relative_discrepancy": 0.0153882,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 0.01
+    },
+    {
+      "claim": "Corollaries 7-8 multiplicative approximation bound c < sqrt(2) = 1.414213562",
+      "computed_value": 1.41421356237,
+      "extracted_value": 1.41421356237,
+      "flagged": false,
+      "id": "AUD-09",
+      "note": "Matches Corollary 7 (GapP-hardness) and Corollary 8 (PH collapse).",
+      "paper": "arXiv:2503.21041",
+      "relative_discrepancy": 2.188552e-12,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 1e-09
+    },
+    {
+      "claim": "Theorem 3 union-bound exponent 3m - m^2/4 at m=13 equals -3.25 (< 0, ensuring existence)",
+      "computed_value": -3.25,
+      "extracted_value": -3.25,
+      "flagged": false,
+      "id": "AUD-10",
+      "note": "Cross-checks rainbow volume-law motivation against ordering-independent Theorem 3 cut-rank guarantee.",
+      "paper": "arXiv:1407.3456",
+      "relative_discrepancy": 0.0,
+      "snippet_found": true,
+      "source_kind": "pdf_txtwrite",
+      "tolerance_rel": 1e-12
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "paper": "arXiv:2208.02199",
+      "status": "manual_reading_only",
+      "summary": "Sec. 3.1.1 problem statement: finding classical heuristic with 1/poly(L) overlap failing target precision remains open."
+    },
+    {
+      "id": "MAN-02",
+      "paper": "arXiv:2208.02199",
+      "status": "manual_reading_only",
+      "summary": "SI S2.1 qualitative local-infidelity-to-energy polynomial relation for fragment approximations."
+    },
+    {
+      "id": "MAN-03",
+      "paper": "arXiv:2401.05306",
+      "status": "manual_reading_only",
+      "summary": "Gratsea et al. (2024) trade-off between quantum GSP overlap gain (separable pair approximation) and T-gate cost vs HF."
+    },
+    {
+      "id": "MAN-04",
+      "paper": "arXiv:2407.11235",
+      "status": "manual_reading_only",
+      "summary": "Chan (2024) Spiers Memorial Lecture Sec. 3.9.1 (CI size-inconsistency), 4.4 (succinct references), 4.5 (refinement cost)."
+    },
+    {
+      "id": "MAN-05",
+      "paper": "doi:10.1039/d4fd00141a",
+      "status": "manual_reading_only",
+      "summary": "Crossref metadata verified: Faraday Discussions 254, 11-52 (2024), Garnet Kin-Lic Chan."
+    },
+    {
+      "id": "MAN-06",
+      "paper": "doi:10.1038/s41467-023-37587-6",
+      "status": "manual_reading_only",
+      "summary": "Crossref metadata verified: Nature Communications 14, 1952 (2023), published 2023-04-07."
+    },
+    {
+      "id": "MAN-07",
+      "paper": "doi:10.1126/sciadv.aeg7106",
+      "status": "manual_reading_only",
+      "summary": "Crossref metadata verified: Science Advances 12 (2026), published 2026-10-23, Zhai et al."
+    },
+    {
+      "id": "MAN-08",
+      "paper": "arXiv:2601.04621",
+      "status": "manual_reading_only",
+      "summary": "FeMo-co 76-orbital model solved classically via CC+DMRG extrapolation; competing single-configuration spin isomers."
+    },
+    {
+      "id": "MAN-09",
+      "paper": "arXiv:2111.09079",
+      "status": "manual_reading_only",
+      "summary": "Gharibian & Le Gall (v5, 2024) foundational Guided k-Local Hamiltonian BQP-hardness and constant-precision dequantization."
+    },
+    {
+      "id": "MAN-10",
+      "paper": "arXiv:2207.10097",
+      "status": "manual_reading_only",
+      "summary": "Cade, Folkertsma & Weggemans (v3, 2024) BQP-completeness of 2-local GLH and excited-state extensions."
+    },
+    {
+      "id": "MAN-11",
+      "paper": "arXiv:2207.10250",
+      "status": "manual_reading_only",
+      "summary": "Cade et al. (v3, 2024) improved hardness parameters for GLH."
+    },
+    {
+      "id": "MAN-12",
+      "paper": "arXiv:2302.11578",
+      "status": "manual_reading_only",
+      "summary": "Weggemans, Folkertsma & Cade (v3, 2024) guidable local Hamiltonians, QCMA-completeness, and quantum PCP connection."
+    },
+    {
+      "id": "MAN-13",
+      "paper": "arXiv:2509.25815",
+      "status": "manual_reading_only",
+      "summary": "Waite, Lin, Elman & Bremner (v2, Mar 2026) Thms. 3, 6, 7: MPS/Gaussian/fixed-weight guiding states and 2D Fermi-Hubbard."
+    },
+    {
+      "id": "MAN-14",
+      "paper": "arXiv:2503.21041",
+      "status": "manual_reading_only",
+      "summary": "Leimkuhler & Whaley (v4, Nov 2026) Thm. 6, Cor. 7-8 & 13: PN-conserving matchgates, NOQE/TNQE dequantization barriers."
+    },
+    {
+      "id": "MAN-15",
+      "paper": "arXiv:2612.31330",
+      "status": "manual_reading_only",
+      "summary": "Rajakumar et al. (v1, 18 Dec 2026) Thms. 2-3 & 12: SKQD vs TPM complexity characterization and tail-ratio separation."
+    },
+    {
+      "id": "MAN-16",
+      "paper": "arXiv:1403.6818",
+      "status": "manual_reading_only",
+      "summary": "Henderson, Scuseria, Dukelsky, Signoracci & Duguet (2014) Phys. Rev. C 89, 054305: pairing Hamiltonian & p-CCD."
+    },
+    {
+      "id": "MAN-17",
+      "paper": "arXiv:1410.6529",
+      "status": "manual_reading_only",
+      "summary": "Henderson, Bulik, Stein & Scuseria (2014) J. Chem. Phys. 141, 244104: seniority-based CC and DOCI."
+    },
+    {
+      "id": "MAN-18",
+      "paper": "doi:10.1002/qua.560100802",
+      "status": "manual_reading_only",
+      "summary": "Crossref verified: Pople, Binkley & Seeger (1976) Int. J. Quantum Chem. 10, 1-19 (CI size-inconsistency)."
+    },
+    {
+      "id": "MAN-19",
+      "paper": "doi:10.1146/annurev.pc.32.100181.002043",
+      "status": "manual_reading_only",
+      "summary": "Crossref verified: Bartlett (1981) Annu. Rev. Phys. Chem. 32, 359-401 (MBPT/CC size-extensivity)."
+    },
+    {
+      "id": "MAN-20",
+      "paper": "PC-001729 #3004 (PCR-3004)",
+      "status": "manual_reading_only",
+      "summary": "Prior accepted community result (Bo Chen, Dec 2026, Grade C): whole-system linear CI on near-product He atoms at 1e-3 Ha; zero overlap with this work."
+    }
+  ],
+  "num_checked_by_calculation": 11,
+  "num_flagged": 4,
+  "num_manual_reading_only": 20
+}

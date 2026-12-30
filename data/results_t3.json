@@ -1,0 +1,376 @@
+{
+  "cpp_reference": {
+    "K33_min_rank": 1,
+    "Petersen_min_rank": 4,
+    "Q3_min_rank": 2,
+    "gnp10_min_rank": 4,
+    "gnp10_name": "Gnp_n10_seed172913",
+    "gnp12_min_rank": 4,
+    "gnp12_name": "Gnp_n12_seed172914",
+    "m13_log2_fail_prob": -3.25,
+    "pet_D2_bound": 1.0,
+    "pet_D2_exact": 0.835511452564412
+  },
+  "graph_cut_ranks": [
+    {
+      "cuts_checked": 35,
+      "example_min_cut_A": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_deg": 2,
+      "max_schmidt_rank_2pow_r": 2,
+      "min_balanced_cut_rank_gf2": 1,
+      "min_deg": 1,
+      "n": 8,
+      "name": "P8_path_1d_null",
+      "num_edges": 7
+    },
+    {
+      "cuts_checked": 10,
+      "example_min_cut_A": [
+        0,
+        1,
+        2
+      ],
+      "max_deg": 3,
+      "max_schmidt_rank_2pow_r": 2,
+      "min_balanced_cut_rank_gf2": 1,
+      "min_deg": 3,
+      "n": 6,
+      "name": "K33_bipartite_null",
+      "num_edges": 9
+    },
+    {
+      "cuts_checked": 35,
+      "example_min_cut_A": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "max_deg": 3,
+      "max_schmidt_rank_2pow_r": 4,
+      "min_balanced_cut_rank_gf2": 2,
+      "min_deg": 3,
+      "n": 8,
+      "name": "Q3_cube_n8",
+      "num_edges": 12
+    },
+    {
+      "cuts_checked": 126,
+      "example_min_cut_A": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "max_deg": 3,
+      "max_schmidt_rank_2pow_r": 16,
+      "min_balanced_cut_rank_gf2": 4,
+      "min_deg": 3,
+      "n": 10,
+      "name": "Petersen_n10",
+      "num_edges": 15
+    },
+    {
+      "cuts_checked": 35,
+      "example_min_cut_A": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "max_deg": 4,
+      "max_schmidt_rank_2pow_r": 8,
+      "min_balanced_cut_rank_gf2": 3,
+      "min_deg": 2,
+      "n": 8,
+      "name": "Gnp_n8_seed172916",
+      "num_edges": 12
+    },
+    {
+      "cuts_checked": 126,
+      "example_min_cut_A": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "max_deg": 7,
+      "max_schmidt_rank_2pow_r": 16,
+      "min_balanced_cut_rank_gf2": 4,
+      "min_deg": 4,
+      "n": 10,
+      "name": "Gnp_n10_seed172913",
+      "num_edges": 26
+    },
+    {
+      "cuts_checked": 462,
+      "example_min_cut_A": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        10
+      ],
+      "max_deg": 8,
+      "max_schmidt_rank_2pow_r": 16,
+      "min_balanced_cut_rank_gf2": 4,
+      "min_deg": 4,
+      "n": 12,
+      "name": "Gnp_n12_seed172914",
+      "num_edges": 36
+    },
+    {
+      "cuts_checked": 1716,
+      "example_min_cut_A": [
+        0,
+        2,
+        3,
+        4,
+        7,
+        9,
+        10
+      ],
+      "max_deg": 9,
+      "max_schmidt_rank_2pow_r": 16,
+      "min_balanced_cut_rank_gf2": 4,
+      "min_deg": 4,
+      "n": 14,
+      "name": "Gnp_n14_seed172914",
+      "num_edges": 46
+    }
+  ],
+  "history_state_eckart_young_checks": [
+    {
+      "by_D": [
+        {
+          "D": 1,
+          "exact_infidelity": 0.310423565197052,
+          "exact_max_overlap": 0.830407390864838,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 2,
+          "exact_infidelity": 0.227090231863718,
+          "exact_max_overlap": 0.879152869605896,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 4,
+          "exact_infidelity": 0.0604235651970517,
+          "exact_max_overlap": 0.969317509799007,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 8,
+          "exact_infidelity": 0.0,
+          "exact_max_overlap": 1.0,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 16,
+          "exact_infidelity": 0.0,
+          "exact_max_overlap": 1.0,
+          "theorem3_upper_bound": 1.0
+        }
+      ],
+      "cut_A": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "cut_rank_gf2": 2,
+      "graph_schmidt_count": 4,
+      "graph_schmidt_val": 0.5,
+      "n": 8,
+      "p_hold": 0.3333333333333333
+    },
+    {
+      "by_D": [
+        {
+          "D": 1,
+          "exact_infidelity": 0.322753945967039,
+          "exact_max_overlap": 0.822949606010575,
+          "theorem3_upper_bound": 0.960834148225132
+        },
+        {
+          "D": 2,
+          "exact_infidelity": 0.301920612633706,
+          "exact_max_overlap": 0.835511452564412,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 4,
+          "exact_infidelity": 0.260253945967039,
+          "exact_max_overlap": 0.860084910943658,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 8,
+          "exact_infidelity": 0.176920612633706,
+          "exact_max_overlap": 0.907237227722879,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 16,
+          "exact_infidelity": 0.0102539459670391,
+          "exact_max_overlap": 0.994859816272102,
+          "theorem3_upper_bound": 1.0
+        }
+      ],
+      "cut_A": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "cut_rank_gf2": 4,
+      "graph_schmidt_count": 16,
+      "graph_schmidt_val": 0.25,
+      "n": 10,
+      "p_hold": 0.3333333333333333
+    },
+    {
+      "by_D": [
+        {
+          "D": 1,
+          "exact_infidelity": 0.322753945967039,
+          "exact_max_overlap": 0.822949606010575,
+          "theorem3_upper_bound": 0.960834148225132
+        },
+        {
+          "D": 2,
+          "exact_infidelity": 0.301920612633706,
+          "exact_max_overlap": 0.835511452564412,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 4,
+          "exact_infidelity": 0.260253945967039,
+          "exact_max_overlap": 0.860084910943658,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 8,
+          "exact_infidelity": 0.176920612633706,
+          "exact_max_overlap": 0.907237227722879,
+          "theorem3_upper_bound": 1.0
+        },
+        {
+          "D": 16,
+          "exact_infidelity": 0.0102539459670393,
+          "exact_max_overlap": 0.994859816272102,
+          "theorem3_upper_bound": 1.0
+        }
+      ],
+      "cut_A": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cut_rank_gf2": 4,
+      "graph_schmidt_count": 16,
+      "graph_schmidt_val": 0.25,
+      "n": 10,
+      "p_hold": 0.3333333333333333
+    }
+  ],
+  "honest_caveat": "The pure CZ graph-state instance is classically solvable by stabilizer (Gottesman-Knill) simulation. Theorem 3 isolates an unconditional MPS/DMRG bond-dimension lower bound independent of orbital ordering and clock placement. Eliminating stabilizer and all other classical solvers simultaneously requires T-doped universal circuits (Theorem 5, conditional on BPP!=BQP).",
+  "precision_dps": 80,
+  "random_graph_union_bound": [
+    {
+      "fail_prob_ub": "256.000000000",
+      "log2_fail_prob_ub": "8.0000000000000",
+      "m": 8,
+      "mps_D_lb_for_90pct_p_half": "0.160000000000",
+      "n": 16,
+      "nontrivial_existence": false,
+      "r_guaranteed": 4
+    },
+    {
+      "fail_prob_ub": "32.0000000000",
+      "log2_fail_prob_ub": "5.0000000000000",
+      "m": 10,
+      "mps_D_lb_for_90pct_p_half": "0.320000000000",
+      "n": 20,
+      "nontrivial_existence": false,
+      "r_guaranteed": 5
+    },
+    {
+      "fail_prob_ub": "1.00000000000",
+      "log2_fail_prob_ub": "0",
+      "m": 12,
+      "mps_D_lb_for_90pct_p_half": "0.640000000000",
+      "n": 24,
+      "nontrivial_existence": false,
+      "r_guaranteed": 6
+    },
+    {
+      "fail_prob_ub": "0.105112051907",
+      "log2_fail_prob_ub": "-3.2500000000000",
+      "m": 13,
+      "mps_D_lb_for_90pct_p_half": "0.640000000000",
+      "n": 26,
+      "nontrivial_existence": true,
+      "r_guaranteed": 6
+    },
+    {
+      "fail_prob_ub": "0.00781250000000",
+      "log2_fail_prob_ub": "-7.0000000000000",
+      "m": 14,
+      "mps_D_lb_for_90pct_p_half": "1.28000000000",
+      "n": 28,
+      "nontrivial_existence": true,
+      "r_guaranteed": 7
+    },
+    {
+      "fail_prob_ub": "1.52587890625e-5",
+      "log2_fail_prob_ub": "-16.000000000000",
+      "m": 16,
+      "mps_D_lb_for_90pct_p_half": "2.56000000000",
+      "n": 32,
+      "nontrivial_existence": true,
+      "r_guaranteed": 8
+    },
+    {
+      "fail_prob_ub": "9.09494701773e-13",
+      "log2_fail_prob_ub": "-40.000000000000",
+      "m": 20,
+      "mps_D_lb_for_90pct_p_half": "10.2400000000",
+      "n": 40,
+      "nontrivial_existence": true,
+      "r_guaranteed": 10
+    },
+    {
+      "fail_prob_ub": "2.29588740395e-41",
+      "log2_fail_prob_ub": "-135.00000000000",
+      "m": 30,
+      "mps_D_lb_for_90pct_p_half": "327.680000000",
+      "n": 60,
+      "nontrivial_existence": true,
+      "r_guaranteed": 15
+    },
+    {
+      "fail_prob_ub": "1.02506654473e-143",
+      "log2_fail_prob_ub": "-475.00000000000",
+      "m": 50,
+      "mps_D_lb_for_90pct_p_half": "335544.320000",
+      "n": 100,
+      "nontrivial_existence": true,
+      "r_guaranteed": 25
+    }
+  ],
+  "theorem": "T3",
+  "title": "Unconditional exponential MPS/DMRG bond-dimension lower bound with O(1)-overlap D=1 trial state"
+}
