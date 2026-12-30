@@ -298,13 +298,13 @@ double check_t2(const std::string& data_dir) {
     double gap = eig.vals[1] - eig.vals[0];
     err = std::max(err, std::abs(gap - json_ref_double(js, "ed_m3_a4_gap")));
 
-    auto run_tpm = [&](int k_cut, int steps) {
+    auto run_tpm = [&](const std::vector<std::vector<double>>& Hm, double e0, int k_cut, int steps) {
         std::vector<double> v(dim, 0.0), w(dim, 0.0);
         v[0] = 1.0;
         for (int st = 0; st < steps; ++st) {
             for (int i = 0; i < dim; ++i) {
-                double s = 3.0 * v[i];
-                for (int j = 0; j < dim; ++j) s -= H[i][j] * v[j];
+                double s = 4.0 * v[i];
+                for (int j = 0; j < dim; ++j) s -= Hm[i][j] * v[j];
                 w[i] = s;
             }
             if (k_cut < dim) {
@@ -325,13 +325,20 @@ double check_t2(const std::string& data_dir) {
         double e = 0.0;
         for (int i = 0; i < dim; ++i) {
             double s = 0.0;
-            for (int j = 0; j < dim; ++j) s += H[i][j] * v[j];
+            for (int j = 0; j < dim; ++j) s += Hm[i][j] * v[j];
             e += v[i] * s;
         }
-        return e - eig.vals[0];
+        return e - e0;
     };
-    err = std::max(err, std::abs(run_tpm(2, 40) - json_ref_double(js, "ed_m3_a4_tpm_k2_err")));
-    err = std::max(err, std::abs(run_tpm(4, 40) - json_ref_double(js, "ed_m3_a4_tpm_k4_err")));
+    err = std::max(err, std::abs(run_tpm(H, eig.vals[0], 2, 40) - json_ref_double(js, "ed_m3_a4_tpm_k2_err")));
+    err = std::max(err, std::abs(run_tpm(H, eig.vals[0], 4, 40) - json_ref_double(js, "ed_m3_a4_tpm_k4_err")));
+    // Also cross-check nonzero output penalty mu = 0.5 (E0 > 0 strictly!)
+    std::vector<std::vector<double>> Hmu = H;
+    for (int i = 0; i < dw; ++i) Hmu[o2 + i][o2 + i] += 0.5;
+    EigenResult eig_mu = jacobi_eigen(Hmu, 60);
+    err = std::max(err, std::abs(eig_mu.vals[0] - json_ref_double(js, "ed_m3_a4_mu05_E0")));
+    err = std::max(err, std::abs((eig_mu.vals[1] - eig_mu.vals[0]) - json_ref_double(js, "ed_m3_a4_mu05_gap")));
+    err = std::max(err, std::abs(run_tpm(Hmu, eig_mu.vals[0], 2, 40) - json_ref_double(js, "ed_m3_a4_mu05_tpm_k2_err")));
     return err;
 }
 
@@ -422,6 +429,23 @@ double check_t3(const std::string& data_dir) {
     double p_hold = 1.0 / 3.0;
     double bd2 = std::min(1.0, std::sqrt(1.0 - p_hold) + std::sqrt(p_hold * 2.0 / double(1 << r_pet)));
     err = std::max(err, std::abs(bd2 - json_ref_double(js, "pet_D2_bound")));
+    // Explicit penalized T3 clock matrix: T=48 (Tc=16), mu=0.5 (E0 > 0 strictly!)
+    const int Tc = 16;
+    const int T = 3 * Tc;
+    const int dclk = T + 1;
+    std::vector<std::vector<double>> Lclk(dclk, std::vector<double>(dclk, 0.0));
+    for (int t = 0; t < T; ++t) {
+        Lclk[t][t] += 0.5;
+        Lclk[t + 1][t + 1] += 0.5;
+        Lclk[t][t + 1] -= 0.5;
+        Lclk[t + 1][t] -= 0.5;
+    }
+    Lclk[T][T] += 0.5;
+    EigenResult eclk = jacobi_eigen(Lclk, 120);
+    double ph = 0.0;
+    for (int t = 2 * Tc; t <= T; ++t) ph += eclk.vecs[0][t] * eclk.vecs[0][t];
+    err = std::max(err, std::abs(eclk.vals[0] - json_ref_double(js, "T48_mu05_E0")));
+    err = std::max(err, std::abs(ph - json_ref_double(js, "T48_mu05_p_hold")));
     return err;
 }
 

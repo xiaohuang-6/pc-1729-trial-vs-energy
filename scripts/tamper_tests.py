@@ -1,5 +1,5 @@
-"""36 adversarial tamper tests for PC-1729 covering T1-T5 invariants, audit integrity,
-runtime optimization guards, and manifest SHA-256 verification.
+"""38 adversarial tamper tests for PC-1729 covering T1-T5 invariants (including mu>0 nonzero E0),
+audit integrity, runtime optimization guards, and manifest SHA-256 verification.
 """
 
 from __future__ import annotations
@@ -305,6 +305,18 @@ def main() -> None:
         ("T34_audit_missing_snippet_flag", lambda: expect_reject(t34_audit_missing_snippet_must_flag)),
         ("T35_manifest_byte_flip", lambda: expect_reject(t35_manifest_byte_flip_rejected)),
         ("T36_manifest_trailing_space", lambda: expect_reject(t36_cpp_tampered_data_rejected)),
+    ])
+
+    # --- Group H: Nonzero output penalty (mu > 0) tampers (2 tests) ---
+    def t37_t2_mu05_fake_zero_energy() -> None:
+        assert float(t2["cpp_reference"]["ed_m3_a4_mu05_E0"]) < 1e-6
+
+    def t38_t3_mu05_fake_zero_energy() -> None:
+        assert float(t3["cpp_reference"]["T48_mu05_E0"]) < 1e-6 or float(t3["cpp_reference"]["T48_mu05_p_hold"]) < 0.04
+
+    tests.extend([
+        ("T37_t2_mu05_fake_zero_energy", lambda: expect_reject(t37_t2_mu05_fake_zero_energy)),
+        ("T38_t3_mu05_fake_zero_energy", lambda: expect_reject(t38_t3_mu05_fake_zero_energy)),
     ])
 
     passed = 0

@@ -4,6 +4,9 @@ set -euo pipefail
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export FLINT_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONHASHSEED=0
 
@@ -48,7 +51,7 @@ trap 'rm -f "$TMPBIN"' EXIT
 g++ -std=c++17 -O2 -Wall -Wextra -Werror cpp/crosscheck.cpp -o "$TMPBIN"
 "$TMPBIN" data
 
-# 6. Adversarial tamper suite (36/36 tests)
+# 6. Adversarial tamper suite (38/38 tests)
 python3 -B scripts/tamper_tests.py
 
 # 7. Hygiene, leak, bytecode, and balanced-math checks

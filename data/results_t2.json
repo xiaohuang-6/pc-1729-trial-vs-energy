@@ -69,8 +69,11 @@
   ],
   "cpp_reference": {
     "ed_m3_a4_gap": 0.00460180004494425,
-    "ed_m3_a4_tpm_k2_err": 0.316987298107787,
-    "ed_m3_a4_tpm_k4_err": 0.166938376220575,
+    "ed_m3_a4_mu05_E0": 0.0329863678133463,
+    "ed_m3_a4_mu05_gap": 0.0959856462725771,
+    "ed_m3_a4_mu05_tpm_k2_err": 0.284000930407184,
+    "ed_m3_a4_tpm_k2_err": 0.316987298220531,
+    "ed_m3_a4_tpm_k4_err": 0.166938593892709,
     "m4_a4_k16_nu": 5.371320343559643,
     "m4_a4_k16_rho": 3.8284271247461903,
     "m6_a16_k256_nu": 3.5499368670764584,
@@ -396,64 +399,100 @@
       "alpha": 1.0,
       "delta_init": 0.377964473009227,
       "dim": 56,
-      "full_pm_error": 0.0113760920493508,
+      "full_pm_error": 0.0203441396136989,
       "gap_exact": 0.0250720878181738,
       "m": 3,
+      "mu": 0.0,
       "steps": 40,
       "tau1_sq_final": 0.857142857142857,
       "tpm_by_k": {
         "16": {
-          "energy_err": 0.0547312248098251,
-          "err_over_gap": 2.1829544155534,
-          "overlap": 0.734188005499462
+          "energy_err": 0.0549711689209199,
+          "err_over_gap": 2.19252458429383,
+          "overlap": 0.731094826324337
         },
         "2": {
-          "energy_err": 0.316987298107787,
-          "err_over_gap": 12.6430355703371,
-          "overlap": 0.458520571382684
+          "energy_err": 0.316987298220531,
+          "err_over_gap": 12.6430355748339,
+          "overlap": 0.458519851277073
         },
         "4": {
-          "energy_err": 0.166938376220575,
-          "err_over_gap": 6.65833565322662,
-          "overlap": 0.548743247062387
+          "energy_err": 0.166938593892709,
+          "err_over_gap": 6.65834433507772,
+          "overlap": 0.548700026097341
         },
         "8": {
-          "energy_err": 0.0945772222785241,
-          "err_over_gap": 3.77221167077952,
-          "overlap": 0.636824379411708
+          "energy_err": 0.0945806571691774,
+          "err_over_gap": 3.77234867136272,
+          "overlap": 0.63660540844597
         }
       }
     },
     {
       "E0_exact": -2.78279803967602e-17,
       "alpha": 4.0,
-      "delta_init": 0.21320071635561,
+      "delta_init": 0.213200716355611,
       "dim": 56,
-      "full_pm_error": 0.0290374202982955,
+      "full_pm_error": 0.0324527178743737,
       "gap_exact": 0.00460180004494425,
       "m": 3,
+      "mu": 0.0,
       "steps": 40,
-      "tau1_sq_final": 0.272727272727273,
+      "tau1_sq_final": 0.272727272727274,
       "tpm_by_k": {
         "16": {
-          "energy_err": 0.0547312248098251,
-          "err_over_gap": 11.8934382796478,
-          "overlap": 0.414137888320421
+          "energy_err": 0.0549711689209198,
+          "err_over_gap": 11.9455796392791,
+          "overlap": 0.41239309995261
         },
         "2": {
-          "energy_err": 0.316987298107787,
-          "err_over_gap": 68.8833271789035,
-          "overlap": 0.258640484128744
+          "energy_err": 0.316987298220531,
+          "err_over_gap": 68.8833272034033,
+          "overlap": 0.258640077934398
         },
         "4": {
-          "energy_err": 0.166938376220575,
-          "err_over_gap": 36.276755745609,
-          "overlap": 0.309532936885707
+          "energy_err": 0.166938593892709,
+          "err_over_gap": 36.2768030471283,
+          "overlap": 0.309508556973395
         },
         "8": {
-          "energy_err": 0.094577222278524,
-          "err_over_gap": 20.5522233375679,
-          "overlap": 0.359217396286816
+          "energy_err": 0.0945806571691773,
+          "err_over_gap": 20.5529697608413,
+          "overlap": 0.359093880003965
+        }
+      }
+    },
+    {
+      "E0_exact": 0.0329863678133463,
+      "alpha": 4.0,
+      "delta_init": 0.567429313592496,
+      "dim": 56,
+      "full_pm_error": 0.0012413978159209,
+      "gap_exact": 0.0959856462725771,
+      "m": 3,
+      "mu": 0.5,
+      "steps": 40,
+      "tau1_sq_final": 0.998453710058782,
+      "tpm_by_k": {
+        "16": {
+          "energy_err": 0.0219848011075735,
+          "err_over_gap": 0.229042590859281,
+          "overlap": 0.963220574629343
+        },
+        "2": {
+          "energy_err": 0.284000930407184,
+          "err_over_gap": 2.95878541673499,
+          "overlap": 0.676197019920518
+        },
+        "4": {
+          "energy_err": 0.133952226079362,
+          "err_over_gap": 1.39554434731802,
+          "overlap": 0.793529772031699
+        },
+        "8": {
+          "energy_err": 0.061594289355831,
+          "err_over_gap": 0.641703126954184,
+          "overlap": 0.89066626370618
         }
       }
     },
@@ -462,31 +501,32 @@
       "alpha": 1.0,
       "delta_init": 0.333333333333333,
       "dim": 144,
-      "full_pm_error": 0.00422259967716334,
+      "full_pm_error": 0.00881330446757209,
       "gap_exact": 0.0151922469877913,
       "m": 4,
+      "mu": 0.0,
       "steps": 80,
       "tau1_sq_final": 0.888888888888889,
       "tpm_by_k": {
         "16": {
-          "energy_err": 0.0592673251255263,
-          "err_over_gap": 3.90115597601555,
-          "overlap": 0.634091152683232
+          "energy_err": 0.0592673678172338,
+          "err_over_gap": 3.90115878611385,
+          "overlap": 0.634068825973302
         },
         "2": {
           "energy_err": 0.316987298107781,
           "err_over_gap": 20.8650700822937,
-          "overlap": 0.404377139216327
+          "overlap": 0.404377139202221
         },
         "4": {
-          "energy_err": 0.166938374708749,
-          "err_over_gap": 10.9883926217697,
-          "overlap": 0.483949472338463
+          "energy_err": 0.166938374709474,
+          "err_over_gap": 10.9883926218174,
+          "overlap": 0.483949398072184
         },
         "8": {
-          "energy_err": 0.0945770377462251,
-          "err_over_gap": 6.2253488784265,
-          "overlap": 0.561658612656121
+          "energy_err": 0.0945770390707004,
+          "err_over_gap": 6.2253489656075,
+          "overlap": 0.561656642685977
         }
       }
     },
@@ -495,36 +535,107 @@
       "alpha": 6.0,
       "delta_init": 0.150755672288882,
       "dim": 144,
-      "full_pm_error": 0.0169271345576551,
+      "full_pm_error": 0.0183316838384998,
       "gap_exact": 0.00161276595434216,
       "m": 4,
+      "mu": 0.0,
       "steps": 80,
-      "tau1_sq_final": 0.181818181818182,
+      "tau1_sq_final": 0.181818181818183,
       "tpm_by_k": {
         "16": {
-          "energy_err": 0.0592673251255264,
-          "err_over_gap": 36.7488692119009,
-          "overlap": 0.286778514045578
+          "energy_err": 0.0592673678172339,
+          "err_over_gap": 36.7488956830124,
+          "overlap": 0.286768416411082
         },
         "2": {
           "energy_err": 0.316987298107781,
           "err_over_gap": 196.548852767095,
-          "overlap": 0.182886442442436
+          "overlap": 0.182886442436058
         },
         "4": {
-          "energy_err": 0.166938374708749,
-          "err_over_gap": 103.5106019316,
-          "overlap": 0.218874384168704
+          "energy_err": 0.166938374709474,
+          "err_over_gap": 103.51060193205,
+          "overlap": 0.218874350580516
         },
         "8": {
-          "energy_err": 0.0945770377462252,
-          "err_over_gap": 58.642754388254,
-          "overlap": 0.254019665243443
+          "energy_err": 0.0945770390707005,
+          "err_over_gap": 58.6427552094985,
+          "overlap": 0.254018774290923
+        }
+      }
+    },
+    {
+      "E0_exact": 0.018760949210564,
+      "alpha": 4.0,
+      "delta_init": 0.494503056086029,
+      "dim": 144,
+      "full_pm_error": 0.000353054927425222,
+      "gap_exact": 0.0554082395871886,
+      "m": 4,
+      "mu": 0.5,
+      "steps": 80,
+      "tau1_sq_final": 0.999375313648318,
+      "tpm_by_k": {
+        "16": {
+          "energy_err": 0.0405064186066699,
+          "err_over_gap": 0.731054061786791,
+          "overlap": 0.87953600017795
+        },
+        "2": {
+          "energy_err": 0.298226348897217,
+          "err_over_gap": 5.3823465809257,
+          "overlap": 0.59386584962822
+        },
+        "4": {
+          "energy_err": 0.14817742549891,
+          "err_over_gap": 2.67428502697225,
+          "overlap": 0.702903423007752
+        },
+        "8": {
+          "energy_err": 0.0758160898601365,
+          "err_over_gap": 1.36831796904204,
+          "overlap": 0.800634869068666
         }
       }
     }
   ],
+  "novelty_vs_2612_31330_thm12": "Theorem 12 of arXiv:2612.31330 already proves both TPM sufficient bounds fail at polynomial cutoffs on biased factoring history states assuming factoring is classically hard. Theorem 2 does NOT claim to supersede that factoring-conditional result; it adds (i) an unconditional Perron-Frobenius + Chebyshev lower bound c_m/c_0 >= cos(5*pi/14) and k = Omega(2^m) holding for ALL output penalties mu in [0,1] (nonzero ground energy E0(mu) > 0), ALL alpha >= 1, and ALL sparsities s, and (ii) finite-instance ED vs. actual TPM iteration errors showing literal stagnation (not only bound failure). For the simple Hadamard circuit with explicit mu, general solvers (tridiagonal/stabilizer) remain efficient.",
+  "penalized_clock_study_mu_ge_0": [
+    {
+      "E0": 0.0329863678133461,
+      "alpha": 4.0,
+      "cm_over_c0": 0.625638455613862,
+      "delta_c0": 0.567429313592495,
+      "gap": 0.243996847002636,
+      "k_lb_at_0p21": 19.2097039868,
+      "m": 3,
+      "mu": 0.5,
+      "pf_lower_bound": 0.433883739117558
+    },
+    {
+      "E0": 0.00842153254955961,
+      "alpha": 4.0,
+      "cm_over_c0": 0.665756090607959,
+      "delta_c0": 0.405744797264973,
+      "gap": 0.0663881972355908,
+      "k_lb_at_0p21": 153.677631894,
+      "m": 6,
+      "mu": 0.5,
+      "pf_lower_bound": 0.433883739117558
+    },
+    {
+      "E0": 0.00481291730041201,
+      "alpha": 16.0,
+      "cm_over_c0": 0.672520028911357,
+      "delta_c0": 0.353084212236264,
+      "gap": 0.0382252570650915,
+      "k_lb_at_0p21": 614.710527578,
+      "m": 8,
+      "mu": 1.0,
+      "pf_lower_bound": 0.433883739117558
+    }
+  ],
   "precision_dps": 80,
   "theorem": "T2",
-  "title": "Unconditional TPM convergence-bound breakdown vs. trial state (refining arXiv:2612.31330)"
+  "title": "Unconditional TPM convergence-bound breakdown vs. trial state (extending arXiv:2612.31330 to mu>=0)"
 }

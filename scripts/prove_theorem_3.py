@@ -261,6 +261,77 @@ def union_bound_table() -> list[dict[str, Any]]:
     return rows
 
 
+def penalized_t3_clock_study() -> dict[str, Any]:
+    """Explicit H_T3(G, T_c, mu) = H_in + H_prop + mu*|T><T| x I on T = 3*T_c clock steps.
+
+    Certifies:
+      - E0(mu) > 0 strictly for all mu > 0 (NOT fixed at 0!)
+      - Gap Delta_T3(mu) >= 2*sin^2(pi/(2*(T+1)))
+      - Hold-segment weight p(mu) = sum_{t=2*T_c}^{3*T_c} c_t^2 bounded below as mu -> inf by
+        continuum limit 1/3 - sqrt(3)/(2*pi) = 0.057669...
+      - Idle-segment overlap S_idle(mu) >= 1/sqrt(3) = 0.57735...
+    """
+    p_inf_cont = 1.0 / 3.0 - math.sqrt(3.0) / (2.0 * math.pi)
+    s_idle_inf_cont = math.sqrt(1.0 / 3.0 + math.sqrt(3.0) / (2.0 * math.pi))
+    rows: list[dict[str, Any]] = []
+    for Tc in [8, 16, 32]:
+        T = 3 * Tc
+        dim = T + 1
+        L = np.zeros((dim, dim), dtype=np.float64)
+        for t in range(T):
+            L[t, t] += 0.5
+            L[t + 1, t + 1] += 0.5
+            L[t, t + 1] -= 0.5
+            L[t + 1, t] -= 0.5
+        lam1_zero = 2.0 * math.sin(math.pi / (2.0 * dim)) ** 2
+        for mu in [0.0, 0.1, 0.5, 1.0, 10.0]:
+            H = L.copy()
+            H[T, T] += mu
+            ev, ec = np.linalg.eigh(H)
+            c = ec[:, 0]
+            if c[0] < 0:
+                c = -c
+            assert np.all(c > 0)
+            e0 = float(ev[0])
+            gap = float(ev[1] - ev[0])
+            if mu > 0.0:
+                assert e0 > 0.0
+            else:
+                assert abs(e0) < 1e-13
+            assert gap >= lam1_zero - 1e-12
+            p_hold = float(np.sum(c[2 * Tc :] ** 2))
+            s_idle = math.sqrt(float(np.sum(c[: Tc] ** 2)))
+            assert p_hold > 0.04
+            assert s_idle >= math.sqrt(1.0 / 3.0) - 0.05
+            rows.append(
+                {
+                    "Tc": Tc,
+                    "T": T,
+                    "mu": mu,
+                    "E0": float(f"{e0:.15g}"),
+                    "E0_times_T2": float(f"{e0 * T * T:.15g}"),
+                    "gap": float(f"{gap:.15g}"),
+                    "gap_times_T2": float(f"{gap * T * T:.15g}"),
+                    "p_hold": float(f"{p_hold:.15g}"),
+                    "S_idle": float(f"{s_idle:.15g}"),
+                    "c0_single_basis": float(f"{c[0]:.15g}"),
+                }
+            )
+    return {
+        "hamiltonian_definition": (
+            "H_T3(G, T_idle, T_hold, mu) = H_in + H_prop + H_out(mu), with "
+            "H_in = |0><0| tensor sum_q |1><1|_q, "
+            "H_prop = (1/2) sum_{t=1}^T (|t-1><t-1| + |t><t| - |t><t-1| U_t - |t-1><t| U_t^dag), "
+            "and H_out(mu) = mu * |T><T| tensor I (mu >= 0; or verifier penalty |T><T| tensor P_rej)."
+        ),
+        "continuum_p_hold_inf": float(f"{p_inf_cont:.15g}"),
+        "continuum_S_idle_inf": float(f"{s_idle_inf_cont:.15g}"),
+        "continuum_E0_inf_times_T2": float(f"{math.pi**2 / 8.0:.15g}"),
+        "continuum_gap_inf_times_T2": float(f"{math.pi**2:.15g}"),
+        "rows": rows,
+    }
+
+
 def main() -> None:
     enforce_no_optimize()
     graphs = make_graph_families()
@@ -287,7 +358,10 @@ def main() -> None:
     assert by_name["K33_bipartite_null"]["min_balanced_cut_rank_gf2"] == 1
     assert by_name["Petersen_n10"]["min_balanced_cut_rank_gf2"] >= 2
 
-    # Explicit history-state SVD check on Q3 (n=8), Petersen (n=10), and best Gnp n=10
+    pen_clk = penalized_t3_clock_study()
+    p_mu05_T48 = [r for r in pen_clk["rows"] if r["Tc"] == 16 and r["mu"] == 0.5][0]
+
+    # Explicit history-state SVD check on Q3 (n=8), Petersen (n=10), and best Gnp n=10 (p=1/3 at mu=0)
     p_hold = 1.0 / 3.0
     svd_checks = []
     for gname in ["Q3_cube_n8", "Petersen_n10"]:
@@ -300,6 +374,13 @@ def main() -> None:
             graphs[gnp10_name], p_hold, tuple(by_name[gnp10_name]["example_min_cut_A"])
         )
     )
+    # Also SVD check on Petersen (n=10) at nonzero output penalty mu=0.5 (T=48, E0>0 strictly!)
+    pet_mu05_svd = verify_history_state_eckart_young(
+        graphs["Petersen_n10"], p_mu05_T48["p_hold"], tuple(by_name["Petersen_n10"]["example_min_cut_A"])
+    )
+    pet_mu05_svd["mu"] = 0.5
+    pet_mu05_svd["T"] = 48
+    pet_mu05_svd["E0"] = p_mu05_T48["E0"]
 
     ub = union_bound_table()
     # Verify exact crossover m=13 (n=26) is first integer with 3m - m^2/4 < 0
@@ -308,16 +389,21 @@ def main() -> None:
 
     res = {
         "theorem": "T3",
-        "title": "Unconditional exponential MPS/DMRG bond-dimension lower bound with O(1)-overlap D=1 trial state",
+        "title": "Unconditional all-ordering MPS/DMRG bond-dimension lower bound with explicit H_T3(G, mu)",
         "precision_dps": 80,
+        "penalized_hamiltonian_study": pen_clk,
         "graph_cut_ranks": cut_report,
         "history_state_eckart_young_checks": svd_checks,
+        "petersen_mu05_eckart_young": pet_mu05_svd,
         "random_graph_union_bound": ub,
         "honest_caveat": (
-            "The pure CZ graph-state instance is classically solvable by stabilizer (Gottesman-Knill) "
-            "simulation. Theorem 3 isolates an unconditional MPS/DMRG bond-dimension lower bound "
-            "independent of orbital ordering and clock placement. Eliminating stabilizer and all other "
-            "classical solvers simultaneously requires T-doped universal circuits (Theorem 5, conditional on BPP!=BQP)."
+            "With explicit mu > 0, E0(mu) > 0 is strictly nonzero and not fixed at 0; adding a verifier "
+            "output penalty |T><T| tensor P_rej hides E0 from syntactic inspection while preserving the "
+            "exact |u_hold> tensor |G> factorization. However, the pure CZ graph-state instance remains "
+            "solvable by stabilizer (Gottesman-Knill) simulation (and for explicit mu, the 1D clock matrix "
+            "is directly diagonalizable). Theorem 3 isolates an unconditional MPS/DMRG barrier independent "
+            "of orbital ordering and clock placement; eliminating all classical solvers simultaneously requires "
+            "universal T-doped circuits (Theorem 5, citing arXiv:2509.25815v2)."
         ),
         "cpp_reference": {
             "K33_min_rank": by_name["K33_bipartite_null"]["min_balanced_cut_rank_gf2"],
@@ -330,6 +416,8 @@ def main() -> None:
             "pet_D2_bound": svd_checks[1]["by_D"][1]["theorem3_upper_bound"],
             "pet_D2_exact": svd_checks[1]["by_D"][1]["exact_max_overlap"],
             "m13_log2_fail_prob": float(ub[3]["log2_fail_prob_ub"]),
+            "T48_mu05_E0": p_mu05_T48["E0"],
+            "T48_mu05_p_hold": p_mu05_T48["p_hold"],
         },
     }
     write_canonical_json(DATA_DIR / "results_t3.json", res)

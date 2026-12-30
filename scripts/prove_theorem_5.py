@@ -353,7 +353,14 @@ def main() -> None:
 
     res = {
         "theorem": "T5",
-        "title": "Guided 2D Fermi-Hubbard complexity, Feynman-Kitaev clock optimality, and Schrieffer-Wolff duality",
+        "title": "Auxiliary quantitative analysis for guided 2D Fermi-Hubbard (hardness strictly from arXiv:2509.25815v2)",
+        "novelty_attribution": (
+            "Theorem 5 claims NO new complexity-class hardness result: BQP-completeness of the guided 2D "
+            "Fermi-Hubbard Hamiltonian belongs entirely to Waite, Lin, Elman & Bremner (arXiv:2509.25815v2, "
+            "Thms. 3, 6, 7). This script certifies four auxiliary quantitative items supporting that reduction: "
+            "exact clock Laplacian spectrum, exact optimal pre-idling ratios r*=a/(bp), 2-channel Kitaev "
+            "NO-instance Robin-limit scaling, and 2-site/4-site Hubbard-Heisenberg Schrieffer-Wolff convergence."
+        ),
         "precision_dps": 80,
         "clock_optimality_symbolic": opt_tbl,
         "clock_spectrum_arb": spec,

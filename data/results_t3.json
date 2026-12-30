@@ -3,6 +3,8 @@
     "K33_min_rank": 1,
     "Petersen_min_rank": 4,
     "Q3_min_rank": 2,
+    "T48_mu05_E0": 0.000503457616814808,
+    "T48_mu05_p_hold": 0.0682838049240917,
     "gnp10_min_rank": 4,
     "gnp10_name": "Gnp_n10_seed172913",
     "gnp12_min_rank": 4,
@@ -286,7 +288,245 @@
       "p_hold": 0.3333333333333333
     }
   ],
-  "honest_caveat": "The pure CZ graph-state instance is classically solvable by stabilizer (Gottesman-Knill) simulation. Theorem 3 isolates an unconditional MPS/DMRG bond-dimension lower bound independent of orbital ordering and clock placement. Eliminating stabilizer and all other classical solvers simultaneously requires T-doped universal circuits (Theorem 5, conditional on BPP!=BQP).",
+  "honest_caveat": "With explicit mu > 0, E0(mu) > 0 is strictly nonzero and not fixed at 0; adding a verifier output penalty |T><T| tensor P_rej hides E0 from syntactic inspection while preserving the exact |u_hold> tensor |G> factorization. However, the pure CZ graph-state instance remains solvable by stabilizer (Gottesman-Knill) simulation (and for explicit mu, the 1D clock matrix is directly diagonalizable). Theorem 3 isolates an unconditional MPS/DMRG barrier independent of orbital ordering and clock placement; eliminating all classical solvers simultaneously requires universal T-doped circuits (Theorem 5, citing arXiv:2509.25815v2).",
+  "penalized_hamiltonian_study": {
+    "continuum_E0_inf_times_T2": 1.23370055013617,
+    "continuum_S_idle_inf": 0.780383098897093,
+    "continuum_gap_inf_times_T2": 9.86960440108936,
+    "continuum_p_hold_inf": 0.0576688856224373,
+    "hamiltonian_definition": "H_T3(G, T_idle, T_hold, mu) = H_in + H_prop + H_out(mu), with H_in = |0><0| tensor sum_q |1><1|_q, H_prop = (1/2) sum_{t=1}^T (|t-1><t-1| + |t><t| - |t><t-1| U_t - |t-1><t| U_t^dag), and H_out(mu) = mu * |T><T| tensor I (mu >= 0; or verifier penalty |T><T| tensor P_rej).",
+    "rows": [
+      {
+        "E0": -5.66452015740135e-16,
+        "E0_times_T2": -3.26276361066317e-13,
+        "S_idle": 0.5656854249492,
+        "T": 24,
+        "Tc": 8,
+        "c0_single_basis": 0.199999999999985,
+        "gap": 0.00788529868552218,
+        "gap_times_T2": 4.54193204286078,
+        "mu": 0.0,
+        "p_hold": 0.360000000000052
+      },
+      {
+        "E0": 0.00142528379768712,
+        "E0_times_T2": 0.820963467467779,
+        "S_idle": 0.71757635185162,
+        "T": 24,
+        "Tc": 8,
+        "c0_single_basis": 0.261362438416476,
+        "gap": 0.0118500135043179,
+        "gap_times_T2": 6.82560777848714,
+        "mu": 0.1,
+        "p_hold": 0.135965046399775
+      },
+      {
+        "E0": 0.00189667126295593,
+        "E0_times_T2": 1.09248264746261,
+        "S_idle": 0.761076378977725,
+        "T": 24,
+        "Tc": 8,
+        "c0_single_basis": 0.279923191757678,
+        "gap": 0.0151302290531422,
+        "gap_times_T2": 8.71501193460993,
+        "mu": 0.5,
+        "p_hold": 0.0792302224346958
+      },
+      {
+        "E0": 0.00197327157172852,
+        "E0_times_T2": 1.13660442531563,
+        "S_idle": 0.767420903400926,
+        "T": 24,
+        "Tc": 8,
+        "c0_single_basis": 0.282703146670023,
+        "gap": 0.015739477699583,
+        "gap_times_T2": 9.06593915495981,
+        "mu": 1.0,
+        "p_hold": 0.071795010059242
+      },
+      {
+        "E0": 0.00204625441272884,
+        "E0_times_T2": 1.17864254173181,
+        "S_idle": 0.773245254738693,
+        "T": 24,
+        "Tc": 8,
+        "c0_single_basis": 0.285277644884694,
+        "gap": 0.0163201714677916,
+        "gap_times_T2": 9.40041876544795,
+        "mu": 10.0,
+        "p_hold": 0.0652470659322992
+      },
+      {
+        "E0": -3.35779468844144e-16,
+        "E0_times_T2": -7.73635896216907e-13,
+        "S_idle": 0.571428571428538,
+        "T": 48,
+        "Tc": 16,
+        "c0_single_basis": 0.142857142857133,
+        "gap": 0.00205460724966355,
+        "gap_times_T2": 4.73381510322481,
+        "mu": 0.0,
+        "p_hold": 0.346938775510259
+      },
+      {
+        "E0": 0.000431406833796732,
+        "E0_times_T2": 0.993961345067671,
+        "S_idle": 0.746207731827343,
+        "T": 48,
+        "Tc": 16,
+        "c0_single_basis": 0.193464514599779,
+        "gap": 0.00347659620972879,
+        "gap_times_T2": 8.01007766721514,
+        "mu": 0.1,
+        "p_hold": 0.097467011021769
+      },
+      {
+        "E0": 0.000503457616814808,
+        "E0_times_T2": 1.15996634914132,
+        "S_idle": 0.770554169632647,
+        "T": 48,
+        "Tc": 16,
+        "c0_single_basis": 0.20098226176231,
+        "gap": 0.0040246198101006,
+        "gap_times_T2": 9.27272404247177,
+        "mu": 0.5,
+        "p_hold": 0.0682838049240917
+      },
+      {
+        "E0": 0.000513783799311934,
+        "E0_times_T2": 1.18375787361469,
+        "S_idle": 0.773807233602206,
+        "T": 48,
+        "Tc": 16,
+        "c0_single_basis": 0.20200455724303,
+        "gap": 0.00410710325148973,
+        "gap_times_T2": 9.46276589143234,
+        "mu": 1.0,
+        "p_hold": 0.06467710906155
+      },
+      {
+        "E0": 0.000523351578328883,
+        "E0_times_T2": 1.20580203646975,
+        "S_idle": 0.776763923526778,
+        "T": 48,
+        "Tc": 16,
+        "c0_single_basis": 0.202938128587824,
+        "gap": 0.00418353799525654,
+        "gap_times_T2": 9.63887154107107,
+        "mu": 10.0,
+        "p_hold": 0.0614739174362342
+      },
+      {
+        "E0": -2.16876094155478e-16,
+        "E0_times_T2": -1.99873008373688e-12,
+        "S_idle": 0.574366526894153,
+        "T": 96,
+        "Tc": 32,
+        "c0_single_basis": 0.101534616513353,
+        "gap": 0.000524430954485075,
+        "gap_times_T2": 4.83315567653446,
+        "mu": 0.0,
+        "p_hold": 0.340206185567065
+      },
+      {
+        "E0": 0.000119765111985948,
+        "E0_times_T2": 1.10375527206249,
+        "S_idle": 0.762621996766928,
+        "T": 96,
+        "Tc": 32,
+        "c0_single_basis": 0.140383116058723,
+        "gap": 0.000959137709293361,
+        "gap_times_T2": 8.83941312884762,
+        "mu": 0.1,
+        "p_hold": 0.0773750664002725
+      },
+      {
+        "E0": 0.000129775028625212,
+        "E0_times_T2": 1.19600666380995,
+        "S_idle": 0.775423511926834,
+        "T": 96,
+        "Tc": 32,
+        "c0_single_basis": 0.143218328041088,
+        "gap": 0.00103799813904813,
+        "gap_times_T2": 9.56619084946756,
+        "mu": 0.5,
+        "p_hold": 0.0629289252085761
+      },
+      {
+        "E0": 0.0001311163343676,
+        "E0_times_T2": 1.2083681375318,
+        "S_idle": 0.777070835812116,
+        "T": 96,
+        "Tc": 32,
+        "c0_single_basis": 0.143586924844299,
+        "gap": 0.00104872438604145,
+        "gap_times_T2": 9.66504394175799,
+        "mu": 1.0,
+        "p_hold": 0.061157637803548
+      },
+      {
+        "E0": 0.000132341374131367,
+        "E0_times_T2": 1.21965810399468,
+        "S_idle": 0.778560703624408,
+        "T": 96,
+        "Tc": 32,
+        "c0_single_basis": 0.143921110785109,
+        "gap": 0.00105852120353033,
+        "gap_times_T2": 9.75533141173554,
+        "mu": 10.0,
+        "p_hold": 0.0595751059130852
+      }
+    ]
+  },
+  "petersen_mu05_eckart_young": {
+    "E0": 0.000503457616814808,
+    "T": 48,
+    "by_D": [
+      {
+        "D": 1,
+        "exact_infidelity": 0.0661450489391054,
+        "exact_max_overlap": 0.966361708192587,
+        "theorem3_upper_bound": 1.0
+      },
+      {
+        "D": 2,
+        "exact_infidelity": 0.0618773111313499,
+        "exact_max_overlap": 0.968567338324316,
+        "theorem3_upper_bound": 1.0
+      },
+      {
+        "D": 4,
+        "exact_infidelity": 0.0533418355158385,
+        "exact_max_overlap": 0.972963598745689,
+        "theorem3_upper_bound": 1.0
+      },
+      {
+        "D": 8,
+        "exact_infidelity": 0.0362708842848155,
+        "exact_max_overlap": 0.981697059033582,
+        "theorem3_upper_bound": 1.0
+      },
+      {
+        "D": 16,
+        "exact_infidelity": 0.00212898182276944,
+        "exact_max_overlap": 0.998934941914252,
+        "theorem3_upper_bound": 1.0
+      }
+    ],
+    "cut_A": [
+      0,
+      1,
+      2,
+      3,
+      5
+    ],
+    "cut_rank_gf2": 4,
+    "graph_schmidt_count": 16,
+    "graph_schmidt_val": 0.25,
+    "mu": 0.5,
+    "n": 10,
+    "p_hold": 0.0682838049240917
+  },
   "precision_dps": 80,
   "random_graph_union_bound": [
     {
@@ -372,5 +612,5 @@
     }
   ],
   "theorem": "T3",
-  "title": "Unconditional exponential MPS/DMRG bond-dimension lower bound with O(1)-overlap D=1 trial state"
+  "title": "Unconditional all-ordering MPS/DMRG bond-dimension lower bound with explicit H_T3(G, mu)"
 }

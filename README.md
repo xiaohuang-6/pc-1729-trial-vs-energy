@@ -12,15 +12,15 @@ We explicitly credit and avoid overlapping the single prior accepted community r
 
 Every theorem below is **100% disjoint** from `#3004`, targeting product-state intensive accuracy, sparse Truncated Power Method (TPM) dynamics, ordering-independent MPS/DMRG bond dimension, size-extensive coupled cluster (`HF p-CCD`), and universal complexity on the 2D guided Fermi-Hubbard model.
 
-## Summary of Five Theorems
+## Summary of Five Theorems and Novelty Relative to Prior Work
 
-| Theorem | Statement (see [proof.md](proof.md)) | Assumption | Key Verified Result |
+| Theorem | Statement (see [proof.md](proof.md)) | Assumption / Relation to Prior Work | Key Verified Result |
 | --- | --- | --- | --- |
-| **T1** | Sharp product-state overlap–energy coupling law & intensive-accuracy no-go | Unconditional | $\sum I_j \le 2c\ln(\ell_0 N)$; Lambert-$W_{-1}$ threshold $N^*(1,2,1.5,1.6\times 10^{-3}) = 42570.2148$; Davis–Kahan $\sin\theta \le \eta/(\Delta_0-\eta)$; non-product extremal converse attains $\Delta\bar{E} = \Theta(1)$ |
-| **T2** | Unconditional Truncated Power Method (TPM) convergence-bound breakdown vs. trial state (`arXiv:2612.31330`) | Unconditional | Exact $\alpha^2$ cancellation $\tau_1^2/\delta^2 = 2m$; exponential cutoff $k_{\mathrm{LB}}(m) = \Omega(2^m)$ ($1.51\times 10^{10}$ at $m=30$ vs $m^6 = 7.29\times 10^8$); finite ED vs TPM $k=2$ error `0.3170` (`68.9x` gap at $m=3,\alpha=4$) |
-| **T3** | Unconditional all-ordering MPS/DMRG bond-dimension lower bound with $O(1)$-overlap $D=1$ trial state | Unconditional (stabilizer caveat noted) | Petersen ($n=10$): exact min balanced $\mathbb{F}_2$ cut-rank $r=4$ across all `126` cuts; exact union bound $2^{3m-m^2/4} < 1$ for $m \ge 13$ ($n \ge 26$); $|\langle\chi_D|\eta\rangle| \le \sqrt{1-p}+\sqrt{p D / 2^r}$ for any qubit order & clock split |
-| **T4** | Size-extensive `HF p-CCD` breakdown vs. FCI & unitary `pUCCD` on connected pairing (`arXiv:1403.6818`) | Unconditional (integrable caveat noted) | Exact SymPy BCH proof; fold singularities $G_{\mathrm{bif}}(8) \in [0.8353820257, 0.8353820280]$ and $G_{\mathrm{bif}}(10) \in [0.6367365621, 0.6367365644]$ with overcorrelation up to `-1.5909/pair` while `S_hf = 0.5905`; exact `0.00e+00` error on disconnected dimers |
-| **T5** | Guided 2D Fermi-Hubbard complexity, clock optimality, & Schrieffer–Wolff duality (`arXiv:2509.25815`) | Conditional on $\mathsf{BPP}\neq\mathsf{BQP}$ | Exact clock gaps $\lambda_k = 2\sin^2(\pi k / 2T)$; optimal pre-idling $r^* \in \{1/2, 1/4, 1/3, 1/6\}$; NO-instance $E_0 T^2 \to \frac{1}{2}\arccos^2(\sqrt{1/3}) \approx 0.456315$; 4-site Hubbard SW slopes `-0.9768` (state) and `-2.9652` (energy) |
+| **T1** | Sharp product-state overlap–energy coupling law & intensive-accuracy no-go | Unconditional; quantifies Lee et al. (`arXiv:2208.02199` Sec. 3.1.1 / SI S2.1) | $\sum I_j \le 2c\ln(\ell_0 N)$; Lambert-$W_{-1}$ threshold $N^*(1,2,1.5,1.6\times 10^{-3}) = 42570.2148$; Davis–Kahan $\sin\theta \le \eta/(\Delta_0-\eta)$; non-product extremal converse attains $\Delta\bar{E} = \Theta(1)$ |
+| **T2** | Unconditional TPM convergence-bound breakdown with nonzero output penalty $\mu \in [0,1]$ | Unconditional; **distinct from factoring-conditional Thm. 12 of `arXiv:2612.31330`** (adds $\mu>0$ Perron–Frobenius/Chebyshev bound & direct TPM stagnation; simple Hadamard circuit remains stabilizer/tridiagonal-solvable) | $c_m/c_0 \ge \cos(5\pi/14) = 0.43388$; $k = \Omega(2^m)$ for all $\mu \in [0,1], \alpha \ge 1$; at $(m=3,\alpha=4,\mu=0.5)$: $E_0 = 0.03299 > 0$, full PM err `0.001241` vs. TPM $k=2$ err `0.28400` (`2.96x` gap); at $\mu=0, m=30$: $k_{\mathrm{LB}} = 1.51\times 10^{10} > 30^6$ |
+| **T3** | Unconditional all-ordering MPS/DMRG bond-dimension lower bound with explicit $H_{\mathrm{T3}}(G, T_{\mathrm{idle}}, T_{\mathrm{hold}}, \mu)$ | Unconditional (pure CZ + explicit $\mu$ remains stabilizer/tridiagonal-solvable; verifier $P_{\mathrm{rej}}$ hides $E_0$) | $E_0(\mu) > 0$ ($E_0 T^2 \to \pi^2/8$, $\Delta T^2 \to \pi^2$, $p(\mu) \ge \frac{1}{3}-\frac{\sqrt{3}}{2\pi} \approx 0.05767$); Petersen ($n=10$): exact min $\mathbb{F}_2$ cut-rank $r=4$ across `126` cuts (`mu=0.5, T=48`: `E0=0.000503`, `p=0.06828`); union bound $2^{3m-m^2/4} < 1$ for $m \ge 13$ |
+| **T4** | Size-extensive `HF p-CCD` breakdown vs. FCI & unitary `pUCCD` on connected pairing (`arXiv:1403.6818`) | Unconditional (integrable caveat noted); closes `#3004`'s disconnected-dimer CC exactness loophole | Exact SymPy BCH proof; fold singularities $G_{\mathrm{bif}}(8) \in [0.8353820257, 0.8353820280]$ and $G_{\mathrm{bif}}(10) \in [0.6367365621, 0.6367365644]$ with overcorrelation up to `-1.5909/pair` while `S_hf = 0.5905`; exact `0.00e+00` error on disconnected dimers |
+| **T5** | Auxiliary quantitative companion to guided 2D Fermi-Hubbard (`arXiv:2509.25815v2`) | **No new hardness theorem**: all $\mathsf{BQP}$-completeness belongs to `arXiv:2509.25815v2` (Thms. 3, 6, 7) | Exact clock gaps $\lambda_k = 2\sin^2(\pi k / 2T)$; optimal pre-idling $r^* \in \{1/2, 1/4, 1/3, 1/6\}$; NO-instance $E_0 T^2 \to \frac{1}{2}\arccos^2(\sqrt{1/3}) \approx 0.456315$; 4-site Hubbard SW slopes `-0.9768` (state) and `-2.9652` (energy) |
 
 ## Verification & Reproduction
 
@@ -29,7 +29,7 @@ Run `./verify.sh` (requires Python 3.11+ with `sympy`, `python-flint`, `mpmath`,
 - Strict refusal of `python3 -O` and `PYTHONOPTIMIZE=1` (literal exit code `2`).
 - Recomputes all 5 theorems (`data/results_t1.json` through `data/results_t5.json`), dynamic literature audit (`data/audit_report.json`: `11` `checked_by_calculation` with `4` dynamically flagged, `0` hardcoded booleans, `20` `manual_reading_only`), and 3 PNG figures (`figures/`).
 - Compiles and runs independent zero-dependency ISO C++17 cross-check (`cpp/crosscheck.cpp`, `-std=c++17 -O2 -Wall -Wextra -Werror`).
-- Runs `36/36` adversarial tamper tests (`scripts/tamper_tests.py`).
+- Runs `38/38` adversarial tamper tests (`scripts/tamper_tests.py`).
 - Checks `PYC_COUNT=0`, `LEAK_HITS=0`, balanced math delimiters, and SHA-256 `manifest.json`.
 
 When external primary-source PDF text caches are absent (e.g., in a clean clone), `scripts/audit_literature.py` switches to dynamic schema and residual-recomputation replay against `data/audit_report.json`. No third-party PDFs or `.tex` files are redistributed in this repository.
